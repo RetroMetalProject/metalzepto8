@@ -1,0 +1,4 @@
+# The launcher's text for this app (key and value lines)
+title MetalZepto8
+kind system
+text PICO-8 carts, through zepto8.

@@ -1,0 +1,55 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (c) 2026 David Crespo Tascón
+//
+// RaspMetal: a stand-in for the lol header library's <lol/file> (include/lol/private/sys/file.h at lol's commit in
+// lolengine 63e049da), with the same two templates. Files go through stdio: newlib's glue to FatFs on the Pi, the C
+// library on the PC. A file built into the kernel (zepto8's BIOS, "pico8/bios.p8") is served from memory first.
+#pragma once
+
+#include <algorithm>
+#include <cstdio>
+#include <string>
+
+#include "z8_raspmetal.h"
+
+namespace lol::file
+{
+
+template<typename T, typename U = typename T::value_type>
+static inline bool read(std::string const &path, T &data)
+{
+    size_t size;
+    if (unsigned char const *built_in = z8_built_in_file(path.c_str(), &size))
+    {
+        data.resize((size + sizeof(U) - 1) / sizeof(U));
+        std::copy(built_in, built_in + size, (unsigned char *)data.data());
+        return true;
+    }
+
+    FILE *f = std::fopen(path.c_str(), "rb");
+    if (!f)
+        return false;
+    bool ok = std::fseek(f, 0, SEEK_END) == 0;
+    long file_size = ok ? std::ftell(f) : -1;
+    ok = file_size >= 0 && std::fseek(f, 0, SEEK_SET) == 0;
+    if (ok)
+    {
+        data.resize((size_t(file_size) + sizeof(U) - 1) / sizeof(U));
+        ok = std::fread((void *)data.data(), 1, size_t(file_size), f) == size_t(file_size);
+    }
+    std::fclose(f);
+    return ok;
+}
+
+template<typename T, typename U = typename T::value_type>
+static inline bool write(std::string const &path, T const &data)
+{
+    FILE *f = std::fopen(path.c_str(), "wb");
+    if (!f)
+        return false;
+    size_t const size = data.size() * sizeof(U);
+    bool ok = std::fwrite((void const *)data.data(), 1, size, f) == size;
+    return std::fclose(f) == 0 && ok;
+}
+
+} // namespace lol::file
