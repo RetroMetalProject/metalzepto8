@@ -5,15 +5,15 @@
 # version: the catalog's; build: its ID, as ABOUT shows it; tag: the release's, which the workflow checks
 # channel: the catalog's (the third number even, stable; odd, test)
 id zepto8
-version 0.5.0.2-beta
-build cbab8f66
-tag v0.5.0.2-beta
+version 0.5.0.3-beta
+build 3c67d027
+tag v0.5.0.3-beta
 channel stable
 licence GPL-3.0-or-later
 source https://github.com/RetroMetalProject/metalzepto8
 firmware 0641c5bf25d185d5bf25d8dcafd1da6dc8fdbf68
 
-zip zepto8-0.5.0.2-beta.zip pi3,pi4,pi5
+zip zepto8-0.5.0.3-beta.zip pi3,pi4,pi5
 keep cmdline.txt
 keep video.txt
 file APPS/zepto8/COPYING card/COPYING 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
@@ -30,8 +30,8 @@ file APPS/zepto8/bcm2712-rpi-cm5l-cm5io.dtb firmware/bcm2712-rpi-cm5l-cm5io.dtb 
 file APPS/zepto8/bcm2712d0-rpi-5-b.dtb firmware/bcm2712d0-rpi-5-b.dtb 9003c3b6243a0fa0b19b30ac6cae7e9f5fe8dc93d9342064a2623f4916040abd
 file APPS/zepto8/cmdline.txt card/cmdline.txt c8ef181c0ce663ef43eea613f9c219ebbb348827345818c6663ba820b2d4e69c
 file APPS/zepto8/info.txt card/info.txt 6ac220350938e4d0c94a1a0d3e932b1159095f8b6632cc7eb337d00cb1dc5618
-file APPS/zepto8/kernel8-rpi4.img out/kernel8-rpi4.img 98fb430f6e7d23516adea8180ca7405bb8a0585d5bfa2e98b75405159005e977
-file APPS/zepto8/kernel8.img out/kernel8.img aedcf9162a4491078f30273941484d4826b4cfdaf226bffe6ed06e6894c85c81
-file APPS/zepto8/kernel_2712.img out/kernel_2712.img 2cc42a091e545788040d0a287250f9cf0a1960d4359c529601d3e13c7d402b0a
+file APPS/zepto8/kernel8-rpi4.img out/kernel8-rpi4.img 933ad06d6e5b4e571cc5f722889934331d3af0b6b70fcdafbe03fd6076467671
+file APPS/zepto8/kernel8.img out/kernel8.img a9fbda2a3cba69e805ab031564a2036fe546a208b6854a690d774bb715c7c31f
+file APPS/zepto8/kernel_2712.img out/kernel_2712.img 3d56066588ff0fabf054bab8600ced63dc04cab008408e12b59c4aeb7c132029
 file APPS/zepto8/overlays/bcm2712d0.dtbo firmware/overlays/bcm2712d0.dtbo b73210c9256ff4b4963365f9acc49c0f7449f17eeddf21355e23dd011da899ec
 file APPS/zepto8/video.txt card/video.txt 4b0bb57ba221d36fcf7c1d4aa885514e94f1e18282a6857aa03830f83b6fc1d1

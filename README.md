@@ -5,7 +5,7 @@ the Circle library, with HDMI or composite video. It runs as one of the apps of 
 [launcher](https://github.com/RetroMetalProject/launcher) installs and updates it from the project's signed
 [catalog](https://github.com/RetroMetalProject/catalog). Your carts (`.p8`, `.p8.png`) go anywhere on the card. PICO-8 is Lexaloffle's; MetalZepto8 is not affiliated with Lexaloffle.
 
-This is the source of MetalZepto8 0.5.0.2 beta (build `cbab8f66`, shown in its ABOUT).
+This is the source of MetalZepto8 0.5.0.3 beta (build `3c67d027`, shown in its ABOUT).
 
 MetalZepto8 is free software under the GNU General Public License, version 3 or (at your option) any later version
 (`COPYING`). The parts that are other people's, and their licences, are listed in `LICENSES.md`; `NOTICE` dates our
@@ -37,7 +37,7 @@ for the Raspberry Pi 4 Model B and 400 and `kernel_2712.img` for the Raspberry P
 Pi 4's start code (Circle's `boot/armstub`). `release.py` packs them into `out/release/`, one zip for every model as
 the catalog offers it (MetalZepto8's folder on a RETROMETAL card, `APPS/zepto8/`), with `SHA256SUMS`.
 
-**Releases:** GitHub Actions builds each tag, `v<version>` (this one `v0.5.0.2-beta`), in these steps and publishes the
+**Releases:** GitHub Actions builds each tag, `v<version>` (this one `v0.5.0.3-beta`), in these steps and publishes the
 zip. Built with the same toolchain, in any folder without spaces in its path, the kernels are byte-identical to the
 release's.
 

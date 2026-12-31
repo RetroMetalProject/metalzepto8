@@ -27,6 +27,6 @@ const emu_outer_t z8_outer = {
 	1, {{"CARTS", s_Exts, "PICO8", "No carts here."}},
 	{"PICO-8 carts on the Raspberry Pi, through zepto8",
 	 "Built on Circle (Rene Stange) and circle-stdlib (Stephan M\xFChlstrasser); zepto8 (Sam Hocevar).",
-	 "The carts are yours: put them anywhere on the card. PICO-8 is Lexaloffle's; not affiliated.", 0},
+	 "Put your games in the PICO8/ folder. PICO-8 is Lexaloffle's; not affiliated.", 0},
 	3, s_Controls,
 	"MetalZepto8", METALZEPTO8_VERSION, "https://github.com/RetroMetalProject/metalzepto8"};
