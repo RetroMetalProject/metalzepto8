@@ -17,10 +17,10 @@ CORE	 = $(addprefix $(UP)/,vm.o bios.o synth.o filter.o textfile.o pico8/vm.o pi
 LUA	 = $(addprefix $(UP)/3rdparty/z8lua/,lapi.o lcode.o ldebug.o ldo.o ldump.o lfunc.o lgc.o llex.o lmem.o \
 	   lobject.o lopcodes.o lparser.o lstate.o lstring.o ltable.o ltm.o lundump.o lvm.o lzio.o lctype.o lauxlib.o \
 	   lbaselib.o lcorolib.o ltablib.o lstrlib.o lpico8lib.o linit.o ldblib.o eris.o)
-OURS	 = z8_machine.o compat/z8_raspmetal.o compat/z8_cpu.o compat/z8_lodepng.o z8_builtin.o
+OURS	 = z8_machine.o compat/z8_raspmetal.o compat/z8_cpu.o compat/z8_state.o compat/z8_stack.o compat/z8_lodepng.o z8_builtin.o
 Z8OBJS	 = $(OURS) $(CORE)
 OBJS	 = main.o $(Z8OBJS) $(LUA) \
-	   emu_kernel.o rmfan.o emu_screens.o rmui.o rmlink.o rmsettings.o rmclock.o rmnet.o udpconnection.o rmnetui.o rmnetui_pi.o rmfileserver.o qrcodegen.o rmfiles.o rmapps.o rminput.o rmpadmap.o rmvideo.o \
+	   emu_kernel.o rmfan.o rmsplash.o rmsplashdraw.o emu_screens.o emu_states.o rmui.o rmlink.o rmsettings.o rmclock.o rmnet.o udpconnection.o rmnetui.o rmnetui_pi.o rmfileserver.o qrcodegen.o rmfiles.o rmapps.o rminput.o rmpadmap.o rmvideo.o \
 	   rmsound.o usbdevicefactory.o usbgamepadxboxone.o \
 	  emu_outer.o rminputui.o rminputui_pi.o emu_card.o emu_files.o rmlook.o rmlookvideo.o rmbrowse.o rmimage.o rmimagedevice.o fm.o fmscreen.o fmkeys.o fmhost.o z8_outer.o
 

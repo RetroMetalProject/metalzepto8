@@ -1125,6 +1125,7 @@ p_proto(Info *info) {                                            /* ... proto */
   WRITE_VALUE(p->numparams, uint8_t);
   WRITE_VALUE(p->is_vararg, uint8_t);
   WRITE_VALUE(p->maxstacksize, uint8_t);
+  WRITE_VALUE(p->z8_charge, uint8_t);  /* RaspMetal: whose cycles */
 
   /* Write byte code. */
   WRITE_VALUE(p->sizecode, int);
@@ -1221,6 +1222,7 @@ u_proto(Info *info) {                                            /* ... proto */
   p->numparams = READ_VALUE(uint8_t);
   p->is_vararg = READ_VALUE(uint8_t);
   p->maxstacksize = READ_VALUE(uint8_t);
+  p->z8_charge = READ_VALUE(uint8_t);  /* RaspMetal */
 
   /* Read byte code. */
   p->sizecode = READ_VALUE(int);

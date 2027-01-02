@@ -30,6 +30,7 @@
 #include <initializer_list>
 #include <memory>
 #include <string>
+#include <vector>
 
 #include "emu_platform.h"
 #include "emu_outer.h"
@@ -267,16 +268,51 @@ void Reset ()
 	}
 }
 
-int StateSave (const char *path)
+// Save states (compat/z8_state.cpp), on a stack of their own: eris calls itself once a level of the cart's tables
+extern "C" void z8_on_stack (void (*fn) (void), void *top);
+const size_t kStack = 8 * 1024 * 1024;
+std::vector<uint8_t> s_state;				// kept: Circle's heap never gives back a block over 512 KB
+bool s_stateOk;
+
+bool OnStack (void (*fn) (void))
 {
-	(void) path;
-	return ESP_ERR_NOT_SUPPORTED;		// saved states: after P2
+	static uint8_t *s_stack;
+	if (!s_stack) s_stack = (uint8_t *) malloc (kStack);
+	if (!s_stack) return false;
+	s_stateOk = false;
+	z8_on_stack (fn, s_stack + kStack);
+	return s_stateOk;
 }
 
-int StateLoad (const char *path)
+int StateWrite ()
 {
-	(void) path;
-	return ESP_ERR_NOT_SUPPORTED;
+	if (!s_vm || s_stopped)
+	{
+		emu_state_why ("the cart has stopped");
+		return -1;
+	}
+	s_state.clear ();
+	const bool ok = OnStack ([]
+	{
+		try { s_stateOk = s_vm->save_state (s_state); }
+		catch (const std::exception &e) { ESP_LOGE (TAG, "state: %s", e.what ()); }
+	});
+	if (!ok) emu_state_why ("this cart can't be saved here");
+	return ok && emu_state_out (s_state.data (), s_state.size ()) ? 0 : -1;
+}
+
+int StateRead (size_t n)
+{
+	if (!s_vm) return -1;
+	s_state.resize (n);
+	if (n == 0 || !emu_state_in (s_state.data (), n)) return -1;
+	const bool ok = OnStack ([]
+	{
+		try { s_stateOk = s_vm->load_state (s_state.data (), s_state.size ()); }
+		catch (const std::exception &e) { ESP_LOGE (TAG, "state: %s", e.what ()); }
+	});
+	if (ok) s_stopped = false;
+	return ok ? 0 : -1;
 }
 
 // `emu`'s machine figures: the last tick's Lua instructions and the most since the last `emu` (zepto8's budget is
@@ -318,8 +354,6 @@ extern "C" const emu_machine_t Z8_MACHINE = {
 	.samples = Samples,
 	.reset = Reset,
 	.battery = nullptr,
-	.state_save = StateSave,
-	.state_load = StateLoad,
 	.stat = Stat,
 	.setting = nullptr,
 	.settings = 0,
@@ -340,4 +374,6 @@ extern "C" const emu_machine_t Z8_MACHINE = {
 	.small_picture = true,
 	.ui = &emu_outer_ui,			// RaspMetal: every machine's own screens (in the
 	.outer = &z8_outer,			// struct's order: C++ designated initializers)
+	.state_write = StateWrite,
+	.state_read = StateRead,
 };

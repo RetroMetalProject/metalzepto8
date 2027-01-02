@@ -364,6 +364,35 @@ function unpersist(s)
     return ret
 end
 
+-- RaspMetal: a save state (compat/z8_state.cpp): the cart's coroutine and its menu items, with what is the BIOS's own (its
+-- environment, every function of it, the iterator of ipairs, no global) by name; restoring: the names to them
+function __z8_state_perms(restoring)
+    local t = {}
+    local function put(name, v)
+        if restoring then t[name] = v else t[v] = name end
+    end
+    put('env', _ENV)
+    put('error', error)
+    put('ipairsaux', (ipairs({})))
+    for k,v in pairs(_ENV) do
+        if type(v) == 'function' then put('f:'..k, v) end
+    end
+    return t
+end
+
+function __z8_state_get()
+    return { loop=__z8_loop, items=__z8_menu.items, cursor=__z8_menu.cursor, item=__z8_menu.in_menu_item, running=__z8_cart_running,
+             fps=__z8_fps, inside=__z8_is_inside_main_loop, hold=__z8_frame_hold }
+end
+
+function __z8_state_set(s)
+    __z8_loop = s.loop
+    __z8_menu.items, __z8_menu.cursor, __z8_menu.in_menu_item = s.items, s.cursor, s.item
+    __z8_menu.inoption, __z8_menu.inquitmsg = false, nil
+    __z8_cart_running, __z8_fps, __z8_is_inside_main_loop, __z8_frame_hold = s.running, s.fps, s.inside, s.hold
+    __z8_paused, __z8_stopped = false, false -- saved in PICO-8's pause: the game goes on
+end
+
 
 --
 -- Utility functions

@@ -136,6 +136,11 @@ public:
         return api_time();
     };
     int get_last_instructions() const { return m_last_instructions; } // RaspMetal: the last tick's Lua instructions
+    // RaspMetal: a save state between two ticks (compat/z8_state.cpp): its bytes added to out; from data, false: refused,
+    // the cart running as it was
+    bool save_state(std::vector<uint8_t> &out);
+    bool load_state(uint8_t const *data, size_t size);
+    template<class T> void plain_state(T xfer);
 
     virtual std::string const &get_code() const override;
     virtual u4mat2<128, 128> const &get_front_screen() const override;

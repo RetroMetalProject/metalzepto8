@@ -8,6 +8,6 @@
 #ifndef RM_ZEPTO8_VERSION_H
 #define RM_ZEPTO8_VERSION_H
 
-#define METALZEPTO8_VERSION	"0.5.0.3 beta"
+#define METALZEPTO8_VERSION	"0.5.2 beta"
 
 #endif

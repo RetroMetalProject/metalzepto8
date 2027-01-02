@@ -29,4 +29,4 @@ const emu_outer_t z8_outer = {
 	 "Built on Circle (Rene Stange) and circle-stdlib (Stephan M\xFChlstrasser); zepto8 (Sam Hocevar).",
 	 "Put your games in the PICO8/ folder. PICO-8 is Lexaloffle's; not affiliated.", 0},
 	3, s_Controls,
-	"MetalZepto8", METALZEPTO8_VERSION, "https://github.com/RetroMetalProject/metalzepto8"};
+	"MetalZepto8", METALZEPTO8_VERSION, "https://github.com/RetroMetalProject/metalzepto8", 0, 0, 0, "metalzepto8"};
